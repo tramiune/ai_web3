@@ -4925,6 +4925,7 @@ window.shareReferralTelegram = () => {
 // --- Batch channel (modal on home) ---
 const BATCH_CHANNEL_CRON_HOUR_DEFAULT = 3;
 let _batchChannelCfg = null;
+let _batchChannelFormHydrated = false;
 
 function getBatchModelKey() {
     const checked = document.querySelector('input[name="batch-model-type"]:checked');
@@ -4965,27 +4966,33 @@ function resetBatchChannelForm({ keepDefaults = true } = {}) {
     if (yesterdayInput) yesterdayInput.value = '0';
 
     _batchChannelCfg = null;
+    _batchChannelFormHydrated = false;
     renderBatchChannelStatus(null);
 }
 
-function applyBatchChannelConfigToForm(cfg) {
+function applyBatchChannelConfigToForm(cfg, { hydrateInputs = false } = {}) {
     renderBatchChannelStatus(cfg);
+    if (!hydrateInputs) return;
 
     const urlInput = document.getElementById('batch-channel-url');
-    if (urlInput) urlInput.value = cfg?.channelUrl || '';
+    if (urlInput && document.activeElement !== urlInput && !urlInput.value.trim()) {
+        urlInput.value = cfg?.channelUrl || '';
+    }
 
     setBatchModelKey(cfg?.batchModelKey || 'ad10');
 
     const yesterdayInput = document.getElementById('batch-yesterday-count');
-    if (yesterdayInput) {
+    if (yesterdayInput && document.activeElement !== yesterdayInput) {
         yesterdayInput.value = String(
             cfg?.yesterdayVideoCount != null ? cfg.yesterdayVideoCount : 0
         );
     }
 
+    const templateInput = document.getElementById('batch-template-input');
+    const hasLocalFile = !!templateInput?.files?.[0];
     const preview = document.getElementById('batch-template-preview');
     const templateZone = document.getElementById('batch-template-zone');
-    if (preview) {
+    if (preview && !hasLocalFile) {
         if (cfg?.templateImageUrl) {
             preview.innerHTML = `<img src="${escapeHTML(cfg.templateImageUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">`;
             templateZone?.classList.add('has-preview');
@@ -5313,7 +5320,9 @@ async function loadBatchChannelPage() {
     resetBatchChannelForm({ keepDefaults: true });
     fbSub('batchChannelConfig', window.kalingApi.subscribeBatchChannelConfig(configId, (cfg) => {
         if (currentUser?.uid !== configId) return;
-        applyBatchChannelConfigToForm(cfg);
+        const shouldHydrate = !_batchChannelFormHydrated;
+        _batchChannelFormHydrated = true;
+        applyBatchChannelConfigToForm(cfg, { hydrateInputs: shouldHydrate });
     }, (err) => console.error('[BatchChannel] config listener:', err)));
 }
 
