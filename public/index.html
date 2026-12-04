@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="trends-feature.css?v=1">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="icon-32.png" sizes="32x32">
     <link rel="icon" type="image/png" href="icon-192.png" sizes="192x192">
@@ -439,10 +440,13 @@
                             <span data-i18n="dashboard.course_promo_btn">Giảm sốc 50%</span>
                             <span class="auto-video-new-badge" style="background: #ef4444; color: #fff;" data-i18n="dashboard.course_promo_badge">HOT</span>
                         </button>
+                        <button type="button" class="btn-trend-quick" onclick="window.openAllTrendsModal()">🔥 Bắt Trend</button>
                         <button class="btn-primary" onclick="window.openOrderModal()" data-i18n="dashboard.create_new" style="white-space: nowrap;">+ Tạo video mới</button>
                     </div>
                 </div>
             </div>
+
+            <section id="trends-hub-section" class="trends-hub-section"></section>
 
             <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1rem;">
                 <span data-i18n="dashboard.note_storage">⚠️ Video kết quả chỉ lưu 3 ngày. Vui lòng tải về sớm!</span>
@@ -1247,6 +1251,7 @@
     <script src="lang-config.js"></script>
     <script src="translations.js?v=2"></script>
     <script src="translations-locales.js"></script>
+    <script src="trends-feature.js?v=2" defer></script>
     <!-- Supabase Client (Shared with aquaai.vn) -->
     <script type="module">
         import { kalingApi, ADMIN_EMAILS, AQUA_ADMIN_KALING_URL } from "./supabase-client.js?v=4";

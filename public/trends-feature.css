@@ -1,0 +1,702 @@
+/* ============================================================================
+ * Bắt Trend (26 AI Trend Templates) — Shared Styles for Kaling / Nhay / Motion
+ * ============================================================================ */
+
+.trends-hub-section {
+  margin: 0.75rem 0 1.6rem;
+  position: relative;
+}
+
+.trends-hub-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.trends-hub-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.trends-hub-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+}
+
+.trends-hub-badge-hot {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.trends-hub-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted, #9ca3af);
+}
+
+.trends-hub-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trends-hub-see-all {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12));
+  color: #e5e7eb;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.trends-hub-see-all:hover {
+  background: rgba(0, 242, 254, 0.12);
+  border-color: rgba(0, 242, 254, 0.45);
+  color: #fff;
+}
+
+.trends-nav-arrows {
+  display: flex;
+  gap: 6px;
+}
+
+.trends-nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.14));
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.trends-nav-btn:hover {
+  background: rgba(0, 242, 254, 0.18);
+  border-color: rgba(0, 242, 254, 0.5);
+}
+
+@media (max-width: 640px) {
+  .trends-nav-arrows {
+    display: none;
+  }
+}
+
+.trends-strip-wrap {
+  position: relative;
+}
+
+.trends-strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 2px 2px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.trends-strip::-webkit-scrollbar {
+  height: 5px;
+}
+
+.trends-strip::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+.trend-card {
+  flex: 0 0 162px;
+  scroll-snap-align: start;
+  background: var(--bg-card, rgba(20, 24, 38, 0.85));
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  text-align: left;
+  padding: 0;
+  color: inherit;
+}
+
+.trend-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 242, 254, 0.55);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(0, 242, 254, 0.2);
+}
+
+.trend-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 14;
+  background: #0b0e18;
+  overflow: hidden;
+}
+
+.trend-card-poster,
+.trend-card-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.trend-card-video {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.trend-card.is-playing .trend-card-video {
+  opacity: 1;
+}
+
+.trend-card-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 32%, transparent 62%, rgba(0, 0, 0, 0.78) 100%);
+  pointer-events: none;
+}
+
+.trend-badge-top-left {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  background: rgba(10, 14, 26, 0.74);
+  backdrop-filter: blur(6px);
+  color: #f3f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.trend-badge-multi {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.88), rgba(236, 72, 153, 0.88));
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+.trend-badge-price {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #03111c;
+  background: linear-gradient(135deg, #22d3ee, #38bdf8);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.trend-badge-price--20 {
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  color: #1c1100;
+}
+
+.trend-play-pill {
+  position: absolute;
+  bottom: 7px;
+  right: 7px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+  font-size: 0.62rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.trend-card.is-playing .trend-play-pill {
+  opacity: 0;
+}
+
+.trend-card-body {
+  padding: 8px 9px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.trend-card-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #f8fafc;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.02rem;
+}
+
+.trend-card-cta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(0, 242, 254, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(0, 242, 254, 0.26);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.trend-card:hover .trend-card-cta {
+  background: linear-gradient(135deg, #00f2fe, #4facfe);
+  color: #03111c;
+  border-color: transparent;
+}
+
+/* See-all full gallery card at end of strip */
+.trend-card-see-all {
+  flex: 0 0 132px;
+  scroll-snap-align: start;
+  border-radius: 14px;
+  border: 1px dashed rgba(0, 242, 254, 0.35);
+  background: rgba(0, 242, 254, 0.05);
+  color: #e0f2fe;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 1rem 0.75rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  transition: all 0.18s ease;
+}
+
+.trend-card-see-all:hover {
+  background: rgba(0, 242, 254, 0.12);
+  border-color: rgba(0, 242, 254, 0.65);
+}
+
+/* Action bar quick button */
+.btn-trend-quick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.58rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(249, 115, 22, 0.45);
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(236, 72, 153, 0.2));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.btn-trend-quick:hover {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.36), rgba(236, 72, 153, 0.36));
+  transform: translateY(-1px);
+}
+
+/* ============================================================================
+ * All Trends Modal (26 Templates Grid)
+ * ============================================================================ */
+
+#trends-all-modal .modal-content {
+  max-width: 960px;
+  width: 95vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#trends-all-modal .modal-body {
+  overflow-y: auto;
+  padding-top: 0.75rem;
+}
+
+.trends-filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.trends-filter-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.14));
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.trends-filter-pill.active,
+.trends-filter-pill:hover {
+  background: rgba(0, 242, 254, 0.15);
+  border-color: rgba(0, 242, 254, 0.5);
+  color: #fff;
+}
+
+.trends-full-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.trends-full-grid .trend-card {
+  flex: initial;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .trends-full-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .trends-full-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .trend-card {
+    flex: 0 0 142px;
+  }
+}
+
+/* ============================================================================
+ * Trend Order Creation Modal
+ * ============================================================================ */
+
+#trend-order-modal .modal-content {
+  max-width: 580px;
+  width: 95vw;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#trend-order-modal .modal-body {
+  overflow-y: auto;
+  padding-top: 0.75rem;
+}
+
+.trend-modal-hero {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+  border-radius: 14px;
+  padding: 10px;
+  margin-bottom: 1rem;
+}
+
+.trend-modal-video-box {
+  position: relative;
+  flex: 0 0 96px;
+  height: 150px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+}
+
+.trend-modal-video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.trend-mute-btn {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trend-modal-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trend-modal-meta h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.3;
+}
+
+.trend-modal-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.trend-meta-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.trend-meta-pill--price {
+  background: rgba(250, 204, 21, 0.16);
+  color: #fde047;
+  border-color: rgba(250, 204, 21, 0.35);
+}
+
+.trend-modal-tip {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-muted, #9ca3af);
+  line-height: 1.4;
+}
+
+/* Multi-image uploader */
+.trend-upload-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.trend-upload-counter {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.trend-upload-counter.is-ready {
+  color: #34d399;
+}
+
+.trend-batch-pick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 242, 254, 0.45);
+  background: rgba(0, 242, 254, 0.12);
+  color: #7dd3fc;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.trend-batch-pick-btn:hover {
+  background: rgba(0, 242, 254, 0.22);
+  color: #fff;
+}
+
+.trend-slots-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.trend-slots-grid--1 {
+  grid-template-columns: 1fr;
+}
+
+.trend-slots-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.trend-slots-grid--8 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 520px) {
+  .trend-slots-grid--4,
+  .trend-slots-grid--8 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.trend-slot {
+  position: relative;
+  border: 1.5px dashed rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: border-color 0.18s ease, background 0.18s ease;
+  aspect-ratio: 3 / 4;
+}
+
+.trend-slots-grid--1 .trend-slot {
+  aspect-ratio: auto;
+  min-height: 190px;
+  padding: 1rem;
+}
+
+.trend-slot:hover {
+  border-color: rgba(0, 242, 254, 0.55);
+  background: rgba(0, 242, 254, 0.06);
+}
+
+.trend-slot.has-file {
+  border-style: solid;
+  border-color: rgba(52, 211, 153, 0.55);
+}
+
+.trend-slot-num {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 2;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.trend-slot-clear {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(239, 68, 68, 0.9);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trend-slot-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trend-slots-grid--1 .trend-slot-preview {
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.trend-slot-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 8px;
+  color: var(--text-muted, #9ca3af);
+  font-size: 0.74rem;
+}
+
+.trend-slot-placeholder-icon {
+  font-size: 1.5rem;
+}
+
+.trend-upload-progress {
+  margin-top: 0.85rem;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(0, 242, 254, 0.08);
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  color: #7dd3fc;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.trend-submit-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 58px;
+  padding: 0 1.25rem;
+  border-radius: 14px;
+}
+
+.trend-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
