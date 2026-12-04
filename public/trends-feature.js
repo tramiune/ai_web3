@@ -682,7 +682,7 @@
 
         const ensureConfirmOnTop = () => {
             const cm = document.getElementById('confirm-modal');
-            if (cm) cm.style.zIndex = '3000';
+            if (cm) cm.style.setProperty('z-index', '25000', 'important');
         };
 
         const submitBtn = document.getElementById('trend-submit-btn');
