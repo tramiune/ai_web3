@@ -40,8 +40,8 @@
         { id: 241, titleVi: 'Trend Gái Xinh Nhảy Cận Camera', titleEn: 'Close-up Dance Trend', imageCount: 1, durationSec: 15, cost: 20 },
     ].map((item) => ({
         ...item,
-        posterUrl: `${R2_TREND_BASE}/${item.id}.jpg`,
-        videoUrl: `${R2_TREND_BASE}/${item.id}.mp4`,
+        posterUrl: `${R2_TREND_BASE}/${item.id}.jpg?v=2`,
+        videoUrl: `${R2_TREND_BASE}/${item.id}.mp4?v=2`,
     }));
 
     window.TREND_TEMPLATES = TREND_TEMPLATES;
