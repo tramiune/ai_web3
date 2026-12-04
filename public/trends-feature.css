@@ -713,3 +713,9 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* Ensure shared confirmation dialog always stacks above dynamically appended trend modals */
+#confirm-modal {
+  z-index: 3000 !important;
+}
+

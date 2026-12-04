@@ -615,6 +615,10 @@
         if (videoEl) {
             try { videoEl.pause(); videoEl.removeAttribute('src'); videoEl.load(); } catch (_) {}
         }
+        const confirmModal = document.getElementById('confirm-modal');
+        if (confirmModal && confirmModal.style.display && confirmModal.style.display !== 'none') {
+            confirmModal.style.display = 'none';
+        }
         revokeSlotUrls();
         _activeTrend = null;
         _slotFiles = [];
@@ -669,6 +673,17 @@
             );
             return;
         }
+        // Snapshot immutable list of chosen files so closing/re-rendering modal can never wipe them
+        const filesToUpload = _slotFiles.slice(0, item.imageCount);
+        if (filesToUpload.length < item.imageCount || filesToUpload.some((f) => !f)) {
+            notify(tr('Thiếu ảnh đầu vào, vui lòng chọn lại ảnh.', 'Missing photo(s), please re-select.'));
+            return;
+        }
+
+        const ensureConfirmOnTop = () => {
+            const cm = document.getElementById('confirm-modal');
+            if (cm) cm.style.zIndex = '3000';
+        };
 
         const submitBtn = document.getElementById('trend-submit-btn');
         const progressEl = document.getElementById('trend-upload-progress');
@@ -692,6 +707,7 @@
                 else if (typeof window.openTopupModal === 'function') window.openTopupModal();
             };
             if (typeof window.niceConfirm === 'function') {
+                ensureConfirmOnTop();
                 window.niceConfirm({
                     title: tr('Số dư không đủ', 'Insufficient Balance'),
                     message: tr(
@@ -717,24 +733,34 @@
             }
 
             try {
+                if (filesToUpload.length < item.imageCount || filesToUpload.some((f) => !f)) {
+                    throw new Error(tr('Thiếu ảnh đầu vào, vui lòng chọn lại ảnh.', 'Missing photo(s), please re-select.'));
+                }
                 const uploadedUrls = [];
-                for (let i = 0; i < _slotFiles.length; i++) {
-                    const file = _slotFiles[i];
+                for (let i = 0; i < filesToUpload.length; i++) {
+                    const file = filesToUpload[i];
                     if (progressEl) {
                         progressEl.textContent = tr(
-                            `Đang tải ảnh ${i + 1}/${_slotFiles.length} lên... 0%`,
-                            `Uploading photo ${i + 1}/${_slotFiles.length}... 0%`
+                            `Đang tải ảnh ${i + 1}/${filesToUpload.length} lên... 0%`,
+                            `Uploading photo ${i + 1}/${filesToUpload.length}... 0%`
                         );
                     }
                     const url = await uploadImageToR2(file, (pct) => {
                         if (progressEl) {
                             progressEl.textContent = tr(
-                                `Đang tải ảnh ${i + 1}/${_slotFiles.length} lên... ${pct}%`,
-                                `Uploading photo ${i + 1}/${_slotFiles.length}... ${pct}%`
+                                `Đang tải ảnh ${i + 1}/${filesToUpload.length} lên... ${pct}%`,
+                                `Uploading photo ${i + 1}/${filesToUpload.length}... ${pct}%`
                             );
                         }
                     });
-                    uploadedUrls.push(url);
+                    if (!url || !/^https?:\/\//i.test(String(url))) {
+                        throw new Error(tr('Không nhận được link ảnh tải lên, vui lòng thử lại.', 'Upload did not return a valid image URL.'));
+                    }
+                    uploadedUrls.push(String(url).trim());
+                }
+
+                if (uploadedUrls.length < item.imageCount || !uploadedUrls[0]) {
+                    throw new Error(tr('Tải ảnh chưa đủ số lượng yêu cầu, vui lòng thử lại.', 'Uploaded image count mismatch, please try again.'));
                 }
 
                 if (progressEl) {
@@ -836,6 +862,7 @@
         };
 
         if (typeof window.niceConfirm === 'function') {
+            ensureConfirmOnTop();
             window.niceConfirm({
                 title: tr('Xác nhận tạo video Bắt Trend', 'Confirm Trend Video'),
                 message: tr(
