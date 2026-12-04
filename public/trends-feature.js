@@ -688,19 +688,27 @@
         const submitBtn = document.getElementById('trend-submit-btn');
         const progressEl = document.getElementById('trend-upload-progress');
 
+        // Lock submit immediately to prevent double-click during balance check & upload
+        _isSubmitting = true;
+        if (submitBtn) submitBtn.disabled = true;
+        if (progressEl) {
+            progressEl.style.display = 'block';
+            progressEl.textContent = tr('Đang kiểm tra số dư...', 'Checking balance...');
+        }
+
         // Pre-check fresh coins
         let profilePre = null;
         try {
-            if (submitBtn) submitBtn.disabled = true;
             profilePre = await fetchFreshUserProfile(ctx);
         } catch (e) {
             console.warn('[Trend] profile fetch error:', e);
-        } finally {
-            if (submitBtn) submitBtn.disabled = false;
         }
 
         const currentCoins = Number(profilePre?.coins ?? window.__currentUserData?.coins ?? 0);
         if (currentCoins < item.cost) {
+            _isSubmitting = false;
+            if (submitBtn) submitBtn.disabled = false;
+            if (progressEl) progressEl.style.display = 'none';
             const openTopup = () => {
                 closeTrendOrderModal();
                 if (typeof window.openPricingModal === 'function') window.openPricingModal();
@@ -724,9 +732,8 @@
             return;
         }
 
+        // Sufficient coins -> proceed immediately without extra confirmation popup
         const executeOrder = async () => {
-            _isSubmitting = true;
-            if (submitBtn) submitBtn.disabled = true;
             if (progressEl) {
                 progressEl.style.display = 'block';
                 progressEl.textContent = tr('Đang chuẩn bị tải ảnh...', 'Preparing upload...');
@@ -861,20 +868,7 @@
             }
         };
 
-        if (typeof window.niceConfirm === 'function') {
-            ensureConfirmOnTop();
-            window.niceConfirm({
-                title: tr('Xác nhận tạo video Bắt Trend', 'Confirm Trend Video'),
-                message: tr(
-                    `Tạo video <b>${escapeHtml(trendTitle(item))}</b> (${item.durationSec}s · ${item.imageCount} ảnh) với chi phí <b>${item.cost} Coin</b>?<br><br>⏳ <i>Video sẽ xuất hiện ngay trong mục "Video của tôi" sau vài phút.</i>`,
-                    `Create <b>${escapeHtml(trendTitle(item))}</b> (${item.durationSec}s · ${item.imageCount} photo${item.imageCount > 1 ? 's' : ''}) for <b>${item.cost} Coins</b>?<br><br>⏳ <i>Your video will appear under "My Videos" in a few minutes.</i>`
-                ),
-                icon: '🔥',
-                onConfirm: executeOrder,
-            });
-        } else {
-            executeOrder();
-        }
+        await executeOrder();
     }
 
     function wireAuthAndInit() {
