@@ -161,12 +161,11 @@
                     <img class="trend-card-poster" src="${item.posterUrl}" alt="${escapeHtml(trendTitle(item))}" loading="lazy" decoding="async">
                     <div class="trend-card-gradient"></div>
                     <span class="trend-badge-top-left${isMulti ? ' trend-badge-multi' : ''}">${imgLabel} · ${item.durationSec}s</span>
-                    <span class="${priceCls}">${item.cost} Coin</span>
                     <span class="trend-play-pill" aria-hidden="true">▶</span>
                 </div>
                 <div class="trend-card-body">
+                    <span class="${priceCls}">${item.cost} Coin</span>
                     <div class="trend-card-title">${escapeHtml(trendTitle(item))}</div>
-                    <div class="trend-card-cta">${tr('Tạo ngay', 'Create now')}</div>
                 </div>
             </button>
         `;
